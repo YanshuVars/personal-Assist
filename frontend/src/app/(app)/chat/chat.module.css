@@ -1,0 +1,358 @@
+.chatContainer {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 64px - 48px);
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Messages Area */
+.messagesArea {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Message Bubbles */
+.messageBubble {
+    max-width: 80%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    animation: fadeIn 0.2s ease-out;
+    position: relative;
+}
+
+.userMesssage {
+    align-self: flex-end;
+    background: var(--chat-user);
+    border-bottom-right-radius: 4px;
+}
+
+.aiMessage {
+    align-self: flex-start;
+    background: var(--chat-ai);
+    border-left: 3px solid var(--brand-primary);
+    border-bottom-left-radius: 4px;
+}
+
+.messageText {
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.messageTime {
+    display: block;
+    font-size: 11px;
+    color: var(--text-disabled);
+    margin-top: 6px;
+}
+
+/* Typing Indicator */
+.typingDots {
+    display: flex;
+    gap: 4px;
+    padding: 6px 4px;
+}
+
+.typingDots span {
+    width: 8px;
+    height: 8px;
+    background: var(--text-disabled);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite;
+}
+
+.typingDots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typingDots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Action Card */
+.actionCard {
+    background: var(--action-card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.actionSection {
+    margin-bottom: 12px;
+}
+
+.actionSection:last-child {
+    margin-bottom: 0;
+}
+
+.actionSectionTitle {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.actionSection ul {
+    list-style: none;
+    padding: 0;
+}
+
+.actionSection li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+}
+
+.actionSection li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    color: var(--text-disabled);
+}
+
+.actionButtons {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.actionBtn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    background: var(--brand-gradient);
+    color: white;
+    transition: opacity 0.2s ease;
+}
+
+.actionBtn:hover {
+    opacity: 0.9;
+}
+
+.actionBtnGhost {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.actionBtnGhost:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* Welcome */
+.welcomeMessage {
+    text-align: center;
+    margin: auto;
+    padding: 40px 20px;
+    max-width: 480px;
+}
+
+.welcomeIcon {
+    font-size: 56px;
+    margin-bottom: 16px;
+}
+
+.welcomeMessage h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.welcomeMessage p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.suggestionChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.suggestionChip {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.suggestionChip:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* Input Bar */
+.inputBar {
+    display: flex;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    align-items: flex-end;
+}
+
+.chatInput {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: inherit;
+    resize: none;
+    max-height: 120px;
+    line-height: 1.5;
+}
+
+.chatInput:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+}
+
+.chatInput::placeholder {
+    color: var(--text-disabled);
+}
+
+.sendBtn {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: none;
+    background: var(--brand-gradient);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.sendBtn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+.sendBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Emergency Overlay */
+.emergencyOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.emergencyCard {
+    max-width: 480px;
+    width: 100%;
+    background: #1A0A0A;
+    border: 2px solid var(--danger);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.emergencyTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 12px;
+}
+
+.emergencyText {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.emergencyCallBtn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--danger);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: opacity 0.2s ease;
+}
+
+.emergencyCallBtn:hover {
+    opacity: 0.9;
+}
+
+.emergencyHospitalBtn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+.emergencyNote {
+    font-size: 13px;
+    color: var(--warning);
+    margin-bottom: 24px;
+}
+
+.emergencyDismiss {
+    background: none;
+    border: none;
+    color: var(--text-disabled);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Loading */
+.loadingCenter {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}

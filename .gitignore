@@ -1,0 +1,10 @@
+# MedicFriend
+
+## .gitignore additions
+.env
+.env.local
+*.json  # Firebase service account files
+__pycache__/
+node_modules/
+rammedicfriend-firebase-adminsdk-fbsvc-2a98a7dcd9.json
+api_keys_all.md

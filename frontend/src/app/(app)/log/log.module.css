@@ -1,0 +1,194 @@
+.logPage {
+    max-width: 640px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.logCard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.logTitle {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.logDate {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.section {
+    margin-bottom: 24px;
+}
+
+/* Mood / Sleep / Water Slider */
+.moodSlider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.moodEmoji {
+    font-size: 32px;
+}
+
+.moodValue {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand-primary);
+    min-width: 48px;
+    text-align: right;
+}
+
+.slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--brand-gradient);
+    cursor: pointer;
+    border: 2px solid var(--bg-secondary);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Symptom Chips */
+.chipGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.chip {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip:hover {
+    border-color: var(--brand-primary);
+    color: var(--text-primary);
+}
+
+.chipActive {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-primary) !important;
+}
+
+/* Vitals */
+.vitalsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Exercise */
+.exerciseRow {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.exerciseBtn {
+    flex: 1;
+    padding: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.exerciseBtn:hover {
+    border-color: var(--brand-primary);
+}
+
+.exerciseBtnActive {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-primary) !important;
+    font-weight: 600;
+}
+
+/* Success Screen */
+.successScreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.successCard {
+    text-align: center;
+    max-width: 400px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.successIcon {
+    font-size: 56px;
+    margin-bottom: 16px;
+}
+
+.successCard h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.successCard>p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.chatSuggestion {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+.chatSuggestion p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .logCard {
+        padding: 20px;
+    }
+
+    .vitalsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .exerciseRow {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,101 @@
+.summaryPage {
+    max-width: 680px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.summaryCard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.progressSteps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.pStep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-disabled);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.pStepActive {
+    color: var(--brand-primary);
+}
+
+.pDot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.pStepActive .pDot {
+    background: var(--brand-primary);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+.resultSection {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.summaryContent {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.summaryText {
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.resultActions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.specialistBadge {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.specialistBadge strong {
+    color: var(--brand-primary);
+}

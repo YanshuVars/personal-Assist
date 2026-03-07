@@ -1,0 +1,85 @@
+.doctorPage {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.searchRow {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.doctorGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+
+.doctorCard {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+
+.doctorCard:hover {
+    border-color: var(--brand-primary);
+    transform: translateY(-2px);
+}
+
+.doctorName {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.doctorSpecialty {
+    color: var(--brand-primary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.doctorMeta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.doctorAddress {
+    font-size: 13px;
+    color: var(--text-disabled);
+}
+
+.emptyState {
+    background: var(--bg-secondary);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .searchRow {
+        flex-direction: column;
+    }
+
+    .doctorGrid {
+        grid-template-columns: 1fr;
+    }
+}

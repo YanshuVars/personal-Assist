@@ -1,0 +1,135 @@
+.onboardingPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.onboardingCard {
+    width: 100%;
+    max-width: 540px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 32px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.progressStep {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s ease;
+}
+
+.progressStepActive {
+    background: var(--brand-gradient);
+}
+
+.stepLabel {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.stepContent {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.stepTitle {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.stepSubtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formGrid .inputGroup:first-child {
+    grid-column: 1 / -1;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+}
+
+.chipGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip:hover {
+    border-color: var(--brand-primary);
+    color: var(--text-primary);
+}
+
+.chipActive {
+    background: rgba(59, 130, 246, 0.15) !important;
+    border-color: var(--brand-primary) !important;
+    color: var(--brand-primary) !important;
+}
+
+.buttonRow {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.buttonRow button {
+    flex: 1;
+}
+
+.skipLink {
+    text-align: center;
+    color: var(--text-disabled);
+    font-size: 13px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.skipLink:hover {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .onboardingCard {
+        padding: 28px 20px;
+    }
+}
