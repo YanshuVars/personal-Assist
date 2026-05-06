@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="50%" style="stop-color:#161b22"/>
+      <stop offset="100%" style="stop-color:#0d1117"/>
+    </linearGradient>
+    
+    <!-- Glow Gradient for Text -->
+    <linearGradient id="textGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4aa">
+        <animate attributeName="stop-color" values="#00d4aa;#7c3aed;#00d4aa" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" style="stop-color:#7c3aed">
+        <animate attributeName="stop-color" values="#7c3aed;#00d4aa;#7c3aed" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" style="stop-color:#00d4aa">
+        <animate attributeName="stop-color" values="#00d4aa;#7c3aed;#00d4aa" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <!-- Heartbeat Line Gradient -->
+    <linearGradient id="heartbeatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4aa;stop-opacity:0"/>
+      <stop offset="30%" style="stop-color:#00d4aa;stop-opacity:1"/>
+      <stop offset="70%" style="stop-color:#7c3aed;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Strong Glow Filter -->
+    <filter id="strongGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Particle Glow -->
+    <filter id="particleGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Cross Icon -->
+    <symbol id="medCross" viewBox="0 0 24 24">
+      <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="url(#textGlow)" opacity="0.15"/>
+    </symbol>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  
+  <!-- Animated Grid Pattern -->
+  <g opacity="0.03">
+    <line x1="0" y1="0" x2="0" y2="400" stroke="#00d4aa" stroke-width="1">
+      <animate attributeName="x1" values="0;1200" dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;1200" dur="20s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="0" x2="1200" y2="0" stroke="#7c3aed" stroke-width="1">
+      <animate attributeName="y1" values="0;400" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="y2" values="0;400" dur="15s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Floating Particles -->
+  <g filter="url(#particleGlow)">
+    <!-- Particle 1 -->
+    <circle r="2" fill="#00d4aa" opacity="0.6">
+      <animate attributeName="cx" values="100;200;150;100" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="100;50;150;100" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.8;0.2" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 2 -->
+    <circle r="1.5" fill="#7c3aed" opacity="0.5">
+      <animate attributeName="cx" values="1050;950;1100;1050" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="80;120;60;80" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 3 -->
+    <circle r="2.5" fill="#00d4aa" opacity="0.4">
+      <animate attributeName="cx" values="300;350;280;300" dur="18s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="300;350;280;300" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.2;0.6;0.2" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 4 -->
+    <circle r="1.8" fill="#7c3aed" opacity="0.5">
+      <animate attributeName="cx" values="900;850;920;900" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="320;280;350;320" dur="11s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 5 -->
+    <circle r="1.2" fill="#00d4aa" opacity="0.3">
+      <animate attributeName="cx" values="600;620;580;600" dur="20s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="50;70;40;50" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 6 -->
+    <circle r="3" fill="#7c3aed" opacity="0.2">
+      <animate attributeName="cx" values="150;180;120;150" dur="22s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="200;230;180;200" dur="17s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.1;0.4;0.1" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Particle 7 -->
+    <circle r="1" fill="#00d4aa" opacity="0.6">
+      <animate attributeName="cx" values="800;780;830;800" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="150;130;170;150" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Medical Cross Icons (Floating) -->
+  <use href="#medCross" x="80" y="60" width="40" height="40">
+    <animateTransform attributeName="transform" type="translate" values="0,0;5,-5;0,0" dur="6s" repeatCount="indefinite"/>
+  </use>
+  <use href="#medCross" x="1070" y="280" width="35" height="35">
+    <animateTransform attributeName="transform" type="translate" values="0,0;-5,5;0,0" dur="8s" repeatCount="indefinite"/>
+  </use>
+  <use href="#medCross" x="200" y="300" width="25" height="25">
+    <animateTransform attributeName="transform" type="translate" values="0,0;3,-3;0,0" dur="7s" repeatCount="indefinite"/>
+  </use>
+  <use href="#medCross" x="950" y="80" width="30" height="30">
+    <animateTransform attributeName="transform" type="translate" values="0,0;-4,4;0,0" dur="9s" repeatCount="indefinite"/>
+  </use>
+
+  <!-- Heartbeat Line -->
+  <g filter="url(#glow)">
+    <polyline 
+      points="0,250 150,250 180,250 195,220 210,280 225,200 240,300 255,250 285,250 400,250 430,250 445,220 460,280 475,200 490,300 505,250 535,250 700,250 730,250 745,220 760,280 775,200 790,300 805,250 835,250 1000,250 1030,250 1045,220 1060,280 1075,200 1090,300 1105,250 1135,250 1200,250"
+      fill="none" 
+      stroke="url(#heartbeatGrad)" 
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-dasharray="1200"
+      stroke-dashoffset="1200">
+      <animate attributeName="stroke-dashoffset" values="1200;0" dur="3s" fill="freeze"/>
+      <animate attributeName="opacity" values="0;1" dur="0.5s" fill="freeze"/>
+    </polyline>
+  </g>
+
+  <!-- Main Title: MedicFriend -->
+  <text x="600" y="140" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="72" font-weight="800" fill="url(#textGlow)" filter="url(#strongGlow)" letter-spacing="2">
+    🩺 MedicFriend
+    <animate attributeName="opacity" values="0;1" dur="1.5s" fill="freeze"/>
+  </text>
+  
+  <!-- Tagline -->
+  <text x="600" y="195" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#8b949e" font-weight="300" letter-spacing="4">
+    YOUR AI-POWERED PERSONAL HEALTH COMPANION
+    <animate attributeName="opacity" values="0;1" dur="2s" fill="freeze" begin="0.5s"/>
+  </text>
+
+  <!-- Bottom Tagline -->
+  <text x="600" y="340" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#58a6ff" font-weight="400" letter-spacing="1" opacity="0">
+    Remembers Your Health · Spots Patterns · Prepares You for Every Doctor Visit
+    <animate attributeName="opacity" values="0;0.8" dur="1.5s" fill="freeze" begin="2s"/>
+  </text>
+
+  <!-- Pulsing Circle Behind Cross -->
+  <circle cx="600" cy="370" r="5" fill="none" stroke="#00d4aa" stroke-width="1" opacity="0">
+    <animate attributeName="r" values="5;15;5" dur="2s" repeatCount="indefinite" begin="3s"/>
+    <animate attributeName="opacity" values="0;0.5;0" dur="2s" repeatCount="indefinite" begin="3s"/>
+  </circle>
+  <circle cx="600" cy="370" r="3" fill="#00d4aa" opacity="0">
+    <animate attributeName="opacity" values="0;0.8" dur="1s" fill="freeze" begin="3s"/>
+  </circle>
+
+  <!-- Corner Decorations -->
+  <path d="M0,0 L80,0 L0,80 Z" fill="url(#textGlow)" opacity="0.03"/>
+  <path d="M1200,400 L1120,400 L1200,320 Z" fill="url(#textGlow)" opacity="0.03"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="footerGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4aa">
+        <animate attributeName="stop-color" values="#00d4aa;#7c3aed;#00d4aa" dur="6s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" style="stop-color:#7c3aed">
+        <animate attributeName="stop-color" values="#7c3aed;#00d4aa;#7c3aed" dur="6s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <filter id="fGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <rect width="1200" height="120" fill="url(#footerBg)"/>
+  
+  <!-- Wave top border -->
+  <path d="M0,20 Q150,0 300,15 T600,10 T900,18 T1200,8 L1200,0 L0,0 Z" fill="#00d4aa" opacity="0.05"/>
+  
+  <!-- Animated line -->
+  <line x1="200" y1="35" x2="1000" y2="35" stroke="url(#footerGlow)" stroke-width="1" opacity="0.3" filter="url(#fGlow)"/>
+  
+  <!-- Footer text -->
+  <text x="600" y="65" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" fill="#8b949e" letter-spacing="2">
+    BUILT WITH ❤️ FOR A HEALTHIER WORLD
+  </text>
+  
+  <text x="600" y="90" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="url(#footerGlow)" letter-spacing="3" filter="url(#fGlow)">
+    MEDICFRIEND © 2026 — YOUR AI FAMILY DOCTOR
+  </text>
+  
+  <!-- Pulsing hearts -->
+  <text x="350" y="92" font-size="10" opacity="0.3">
+    💚
+    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2s" repeatCount="indefinite"/>
+  </text>
+  <text x="850" y="92" font-size="10" opacity="0.3">
+    💜
+    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.5s" repeatCount="indefinite"/>
+  </text>
+</svg>
