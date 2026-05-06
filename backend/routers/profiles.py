@@ -88,8 +88,11 @@ async def create_profile(request: OnboardingRequest, authorization: str = Header
     # Ingest profile into Pinecone for RAG
     try:
         profile_text = format_profile_text(request.model_dump())
+        print(f"[PROFILE INGEST] Formatted text: {profile_text[:200]}...", flush=True)
         chunks = chunk_text(profile_text)
+        print(f"[PROFILE INGEST] Chunks: {len(chunks)}", flush=True)
         embeddings = [get_embedding(chunk) for chunk in chunks]
+        print(f"[PROFILE INGEST] Embeddings: {len(embeddings)}, dims: {len(embeddings[0]) if embeddings else 0}", flush=True)
         upsert_vectors(
             vectors=embeddings,
             texts=chunks,
@@ -98,8 +101,12 @@ async def create_profile(request: OnboardingRequest, authorization: str = Header
             data_type="onboarding_profile",
             source_id=profile_id,
         )
+        print(f"[PROFILE INGEST] ✅ Profile ingested into Pinecone successfully", flush=True)
     except Exception as e:
         # Log error but don't fail — profile was saved
+        print(f"[PROFILE INGEST] ❌ INGESTION FAILED: {e}", flush=True)
+        import traceback
+        traceback.print_exc()
         db.collection("error_logs").add({
             "user_id": user_id,
             "profile_id": profile_id,

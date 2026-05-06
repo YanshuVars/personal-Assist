@@ -1,4 +1,4 @@
-# icFriend — Product Requirements Document
+# MedicFriend — Product Requirements Document
 **Your AI-Powered Personal Health Companion**
 
 | Field | Details |

@@ -12,6 +12,69 @@ _index_name = os.getenv("PINECONE_INDEX_NAME", "rammedicfriend")
 index = _pc.Index(_index_name)
 
 
+def check_index_stats() -> dict:
+    """
+    Get Pinecone index statistics for debugging.
+    Returns dimension, total vector count, and namespace info.
+    """
+    try:
+        stats = index.describe_index_stats()
+        # Extract primitive values — Pinecone returns protobuf-like objects
+        return {
+            "index_name": _index_name,
+            "dimension": int(stats.dimension) if hasattr(stats, 'dimension') else stats.get("dimension", "unknown"),
+            "total_vector_count": int(stats.total_vector_count) if hasattr(stats, 'total_vector_count') else stats.get("total_vector_count", 0),
+            "namespaces": {k: {"vector_count": int(v.vector_count)} for k, v in stats.namespaces.items()} if hasattr(stats, 'namespaces') else {},
+            "status": "connected",
+        }
+    except Exception as e:
+        return {
+            "index_name": _index_name,
+            "status": "error",
+            "error": str(e),
+        }
+
+
+def check_user_vectors(user_id: str, profile_id: str) -> dict:
+    """
+    Check if a specific user/profile has any vectors in Pinecone.
+    Uses a dummy query to check for existence.
+    """
+    try:
+        from services.embedding_service import EMBEDDING_DIMS
+        # Create a zero vector to query with
+        dummy_vector = [0.0] * EMBEDDING_DIMS
+        results = index.query(
+            vector=dummy_vector,
+            top_k=10,
+            filter={
+                "user_id": {"$eq": user_id},
+                "profile_id": {"$eq": profile_id}
+            },
+            include_metadata=True
+        )
+        matches = results.get("matches", [])
+        return {
+            "user_id": user_id,
+            "profile_id": profile_id,
+            "vector_count": len(matches),
+            "vectors": [
+                {
+                    "id": m["id"],
+                    "data_type": m.get("metadata", {}).get("data_type", "unknown"),
+                    "text_preview": m.get("metadata", {}).get("text", "")[:100],
+                }
+                for m in matches
+            ]
+        }
+    except Exception as e:
+        return {
+            "user_id": user_id,
+            "profile_id": profile_id,
+            "error": str(e),
+        }
+
+
 def generate_vector_id(user_id: str, profile_id: str, data_type: str) -> str:
     """Generate a deterministic vector ID for Pinecone."""
     timestamp = int(time.time())
@@ -48,7 +111,9 @@ def upsert_vectors(
         vector_ids.append(vec_id)
 
     if upsert_data:
+        print(f"[PINECONE] Upserting {len(upsert_data)} vectors (dim={len(upsert_data[0][1])}) for user={user_id[:8]}... profile={profile_id[:8]}... type={data_type}", flush=True)
         index.upsert(vectors=upsert_data)
+        print(f"[PINECONE] ✅ Upsert complete: {vector_ids}", flush=True)
 
     return vector_ids
 
@@ -63,6 +128,8 @@ def query_vectors(
     Query Pinecone for the most relevant health history chunks.
     ALWAYS filters by BOTH user_id AND profile_id — never deviate.
     """
+    print(f"[PINECONE] Querying with dim={len(query_embedding)}, user={user_id[:8]}..., profile={profile_id[:8]}..., top_k={top_k}", flush=True)
+
     results = index.query(
         vector=query_embedding,
         top_k=top_k,
@@ -73,6 +140,9 @@ def query_vectors(
         include_metadata=True
     )
 
+    matches = results.get("matches", [])
+    print(f"[PINECONE] Raw matches returned: {len(matches)}", flush=True)
+
     return [
         {
             "id": match["id"],
@@ -81,7 +151,7 @@ def query_vectors(
             "data_type": match["metadata"].get("data_type", ""),
             "timestamp": match["metadata"].get("timestamp", ""),
         }
-        for match in results.get("matches", [])
+        for match in matches
     ]
 
 

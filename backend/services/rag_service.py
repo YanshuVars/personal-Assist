@@ -88,16 +88,40 @@ async def process_chat_message(
         profile_doc = profile_ref.get()
         profile_data = profile_doc.to_dict() if profile_doc.exists else {}
 
+    print(f"\n{'='*60}", flush=True)
+    print(f"[RAG PIPELINE] Processing message for user={user_id[:8]}... profile={profile_id[:8]}...", flush=True)
+    print(f"[RAG PIPELINE] User message: {message[:100]}...", flush=True)
+    print(f"[RAG PIPELINE] Profile data keys: {list(profile_data.keys())}", flush=True)
+
     # Step 3: Embed the user message for semantic search
-    query_embedding = get_query_embedding(message)
+    try:
+        query_embedding = get_query_embedding(message)
+        print(f"[RAG PIPELINE] ✅ Query embedding generated, dimensions: {len(query_embedding)}", flush=True)
+    except Exception as e:
+        print(f"[RAG PIPELINE] ❌ EMBEDDING FAILED: {e}", flush=True)
+        query_embedding = None
 
     # Step 4: Query Pinecone for relevant health history
-    retrieved_contexts = query_vectors(
-        query_embedding=query_embedding,
-        user_id=user_id,
-        profile_id=profile_id,
-        top_k=3
-    )
+    retrieved_contexts = []
+    if query_embedding:
+        try:
+            retrieved_contexts = query_vectors(
+                query_embedding=query_embedding,
+                user_id=user_id,
+                profile_id=profile_id,
+                top_k=5
+            )
+            print(f"[RAG PIPELINE] ✅ Pinecone returned {len(retrieved_contexts)} results", flush=True)
+            for i, ctx in enumerate(retrieved_contexts):
+                print(f"  [CONTEXT {i+1}] type={ctx.get('data_type','?')} score={ctx.get('score','?'):.3f} text={ctx.get('text','')[:80]}...", flush=True)
+        except Exception as e:
+            print(f"[RAG PIPELINE] ❌ PINECONE QUERY FAILED: {e}", flush=True)
+            retrieved_contexts = []
+    else:
+        print(f"[RAG PIPELINE] ⚠️ Skipping Pinecone query — no embedding available", flush=True)
+
+    if not retrieved_contexts:
+        print(f"[RAG PIPELINE] ⚠️ NO CONTEXT RETRIEVED — AI will respond generically!", flush=True)
 
     # Step 5: Fetch recent chat history from Firestore
     chat_history = []
@@ -111,7 +135,9 @@ async def process_chat_message(
         # Sort by created_at in Python to avoid composite index requirement
         all_msgs.sort(key=lambda x: x.get("created_at", ""), reverse=False)
         chat_history = all_msgs[-3:]  # Last 3 messages (reduced for token limits)
-    except Exception:
+        print(f"[RAG PIPELINE] ✅ Chat history: {len(all_msgs)} total, using last {len(chat_history)}", flush=True)
+    except Exception as e:
+        print(f"[RAG PIPELINE] ⚠️ Chat history fetch failed: {e}", flush=True)
         chat_history = []  # Don't fail if we can't get history
 
     # Step 6: Build prompt
@@ -121,11 +147,10 @@ async def process_chat_message(
         retrieved_contexts=retrieved_contexts,
         chat_history=chat_history,
     )
+    print(f"[RAG PIPELINE] ✅ Prompt built with {len(messages)} messages", flush=True)
 
     # Step 7: Generate response with Gemini — try models until one works
     # Convert messages to the format expected by google.genai
-    # The prompt_builder returns [{"role": "user", "parts": [...]}, {"role": "model", "parts": [...]}]
-    # We need to convert to google.genai Content format
     contents = []
     for msg in messages:
         role = msg["role"]
@@ -153,7 +178,7 @@ async def process_chat_message(
             )
             response_text = response.text
             if response_text:
-                print(f"[RAG] Success with {model_name}", flush=True)
+                print(f"[RAG] ✅ Success with {model_name} ({len(response_text)} chars)", flush=True)
                 break
         except Exception as e:
             last_error = e
@@ -176,6 +201,9 @@ async def process_chat_message(
         {"data_type": ctx["data_type"], "date": ctx.get("timestamp", "")}
         for ctx in retrieved_contexts
     ]
+
+    print(f"[RAG PIPELINE] ✅ Pipeline complete. Context used: {len(context_used)} items", flush=True)
+    print(f"{'='*60}\n", flush=True)
 
     return {
         "response_type": "normal",
